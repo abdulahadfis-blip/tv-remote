@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Samsung TV Remote"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <Button android:id="@+id/refreshButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Scan" />
+        <Button android:id="@+id/pairButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Pair" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/tvList"
+        android:layout_width="match_parent"
+        android:layout_height="120dp" />
+
+    <Button
+        android:id="@+id/smartViewButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Screen Mirror / Smart View" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="3">
+        <Button android:id="@+id/powerButton" android:text="Power" />
+        <Button android:id="@+id/mute" android:text="Mute" />
+        <Button android:id="@+id/menu" android:text="Menu" />
+        <Button android:id="@+id/volumeUp" android:text="Vol +" />
+        <Button android:id="@+id/home" android:text="Home" />
+        <Button android:id="@+id/channelUp" android:text="CH +" />
+        <Button android:id="@+id/volumeDown" android:text="Vol −" />
+        <Button android:id="@+id/back" android:text="Back" />
+        <Button android:id="@+id/channelDown" android:text="CH −" />
+    </GridLayout>
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:columnCount="3">
+        <View android:layout_width="0dp" android:layout_height="48dp" />
+        <Button android:id="@+id/up" android:text="▲" />
+        <View android:layout_width="0dp" android:layout_height="48dp" />
+        <Button android:id="@+id/left" android:text="◀" />
+        <Button android:id="@+id/enter" android:text="OK" />
+        <Button android:id="@+id/right" android:text="▶" />
+        <View android:layout_width="0dp" android:layout_height="48dp" />
+        <Button android:id="@+id/down" android:text="▼" />
+    </GridLayout>
+</LinearLayout>
