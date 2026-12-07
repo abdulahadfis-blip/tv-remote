@@ -1,12 +1,11 @@
 package com.tvremote.samsung;
 
-import android.Manifest;
 import android.content.Intent;
 import android.net.wifi.WifiManager;
-import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.view.View;
+import android.text.InputType;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -17,6 +16,7 @@ import com.tvremote.samsung.databinding.ActivityMainBinding;
 public class MainActivity extends AppCompatActivity {
     private ActivityMainBinding binding;
     private SamsungTvRemote remote;
+    private String tvIp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,14 +25,41 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
 
         remote = new SamsungTvRemote(this);
-        binding.tvStatus.setText("Scanning for Samsung TVs...");
+        tvIp = getPreferences(MODE_PRIVATE).getString("tv_ip", "");
+        binding.tvStatus.setText("Samsung TV Remote");
 
         binding.refreshButton.setOnClickListener(v -> remote.discoverTv(binding.tvList));
+        binding.pairButton.setOnClickListener(v -> askForTvIp());
         binding.smartViewButton.setOnClickListener(v -> openCastingPanel());
-        binding.pairButton.setOnClickListener(v -> remote.pair());
+        binding.tvList.setOnItemClickListener((parent, view, position, id) -> askForTvIp());
 
         setupRemoteButtons();
         remote.discoverTv(binding.tvList);
+        if (!tvIp.isEmpty()) binding.tvStatus.setText("Saved TV: " + tvIp);
+    }
+
+    private void askForTvIp() {
+        EditText input = new EditText(this);
+        input.setInputType(InputType.TYPE_CLASS_PHONE);
+        input.setHint("192.168.1.20");
+        input.setText(tvIp);
+
+        new AlertDialog.Builder(this)
+            .setTitle("Connect to Samsung TV")
+            .setMessage("Enter the TV IP address. Phone and TV must use the same Wi-Fi.")
+            .setView(input)
+            .setPositiveButton("Pair", (dialog, which) -> {
+                tvIp = input.getText().toString().trim();
+                if (tvIp.isEmpty()) {
+                    Toast.makeText(this, "TV IP address is required", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                getPreferences(MODE_PRIVATE).edit().putString("tv_ip", tvIp).apply();
+                binding.tvStatus.setText("Pairing with " + tvIp + "...");
+                remote.pair(tvIp);
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
     }
 
     private void setupRemoteButtons() {
@@ -62,10 +89,9 @@ public class MainActivity extends AppCompatActivity {
 
         new AlertDialog.Builder(this)
             .setTitle("Samsung screen sharing")
-            .setMessage("On your Samsung TV, accept the Smart View or screen-sharing prompt. Android's casting panel will open.")
-            .setPositiveButton("Open Cast", (dialog, which) -> {
-                startActivity(new Intent(Settings.ACTION_CAST_SETTINGS));
-            })
+            .setMessage("Accept the screen-sharing prompt on the TV, then open Android's Cast settings.")
+            .setPositiveButton("Open Cast", (dialog, which) ->
+                startActivity(new Intent(Settings.ACTION_CAST_SETTINGS)))
             .setNegativeButton("Cancel", null)
             .show();
     }
